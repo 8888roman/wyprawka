@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="pl" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Logowanie - Wyprawka</title>
+</head>
+<body>
+<h1>Zaloguj się</h1>
+<form th:action="@{/login}" method="post">
+    <label>Email: <input name="username" type="email" required/></label><br/>
+    <label>Hasło: <input name="password" type="password" required/></label><br/>
+    <button type="submit">Zaloguj</button>
+</form>
+<p>Lub zaloguj się przez:</p>
+<a th:href="@{/oauth2/authorization/google}">Google</a> |
+<a th:href="@{/oauth2/authorization/facebook}">Facebook</a>
+</body>
+</html>
+

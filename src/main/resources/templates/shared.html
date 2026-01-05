@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Wyprawka - podgląd</title>
+</head>
+<body>
+<h1 th:text="${list.title}">Tytuł listy</h1>
+<p>Token: <span th:text="${list.shareToken}"></span></p>
+<ul>
+    <li th:each="item : ${list.items}">
+        <span th:text="${item.name}">Nazwa</span>
+        (<span th:text="${item.quantity}">1</span>)
+        <span th:text="${item.checked} ? '✔' : ''"></span>
+    </li>
+</ul>
+</body>
+</html>
+

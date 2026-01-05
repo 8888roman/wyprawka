@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pl" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Wyprawka - Home</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 800px; margin: 2rem auto; padding: 1rem; }
+        header { text-align: center; }
+        .card { border: 1px solid #ddd; padding: 1rem; border-radius: 6px; margin-top: 1rem; }
+        .token-form { margin-top: 1rem; }
+        .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); border: 0; }
+    </style>
+</head>
+<body>
+<header>
+    <h1>Wyprawka</h1>
+    <p>Twórz i udostępniaj listy rzeczy do wyprawki dla dziecka.</p>
+</header>
+
+<div class="card">
+    <h2>Jak to działa</h2>
+    <ol>
+        <li>Utwórz nową listę przez API (POST /api/lists) lub w przyszłości przez UI.</li>
+        <li>Udostępnij link: <code>/share/{token}</code></li>
+        <li>Osoba z linkiem zobaczy listę w trybie tylko do odczytu.</li>
+    </ol>
+</div>
+
+<div class="card">
+    <h2>Podgląd udostępnionej listy</h2>
+    <form class="token-form" method="get" th:action="@{/share/__token__}" onsubmit="return goto();">
+        <label for="token" class="sr-only">Token udostępnienia</label>
+        <input id="token" name="token" placeholder="Wklej token udostępnienia" />
+        <button type="submit">Pokaż</button>
+    </form>
+</div>
+
+<script>
+    function goto() {
+        var t = document.getElementById('token').value.trim();
+        if (!t) return false;
+        window.location = '/share/' + encodeURIComponent(t);
+        return false;
+    }
+</script>
+</body>
+</html>
